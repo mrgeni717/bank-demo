@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bank-demo — Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div class="brand-name">bank-demo</div>
+      </div>
+      <div>
+        <span class="muted" id="welcomeText"></span>
+        &nbsp;&nbsp;
+        <button class="secondary" onclick="logout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <h2 style="margin:0;">Your accounts</h2>
+      <button class="secondary" onclick="toggleNewAccountForm()">+ New account</button>
+    </div>
+
+    <div class="card hidden" id="newAccountCard">
+      <h2>Open a new account</h2>
+      <form id="newAccountForm">
+        <label>Account type</label>
+        <select id="newAccountType">
+          <option value="CHECKING">Checking</option>
+          <option value="SAVINGS">Savings</option>
+        </select>
+        <label>Currency</label>
+        <input type="text" id="newAccountCurrency" value="EUR" maxlength="3" />
+        <button class="primary" type="submit">Create</button>
+        <div class="error-text" id="newAccountError"></div>
+      </form>
+    </div>
+
+    <div class="accounts-grid" id="accountsGrid"></div>
+
+    <div class="actions-row">
+      <div class="card">
+        <h3>Deposit</h3>
+        <form id="depositForm">
+          <label>Amount</label>
+          <input type="number" step="0.01" min="0.01" id="depositAmount" required />
+          <button class="primary" type="submit">Deposit</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Withdraw</h3>
+        <form id="withdrawForm">
+          <label>Amount</label>
+          <input type="number" step="0.01" min="0.01" id="withdrawAmount" required />
+          <button class="primary" type="submit">Withdraw</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Transfer</h3>
+        <form id="transferForm">
+          <label>To account (select account below)</label>
+          <input type="number" id="transferToId" placeholder="Destination account ID" required />
+          <label>Amount</label>
+          <input type="number" step="0.01" min="0.01" id="transferAmount" required />
+          <button class="primary" type="submit">Transfer</button>
+        </form>
+      </div>
+    </div>
+    <div class="error-text" id="actionError" style="margin-bottom: 20px;"></div>
+
+    <div class="card">
+      <h2>Transaction history <span class="muted" id="historyAccountLabel"></span></h2>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div class="muted" id="historyEmpty">Select an account above to view its history.</div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -5,9 +5,9 @@ variable "aws_region" {
 }
 
 variable "instance_type" {
-  description = "EC2 instance type (kept small to stay within free-tier limits)"
+  description = "EC2 instance type. t3.small (2GB RAM) rather than t3.micro (1GB) - the build step compiles the app with Maven+JDK inside the container, which exhausted memory on t3.micro. Still very cheap for a short-lived demo (~$0.02/hr)."
   type        = string
-  default     = "t3.micro"
+  default     = "t3.small"
 }
 
 variable "github_repo_url" {

@@ -1,0 +1,43 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bank-demo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bankdemo
+      MYSQL_USER: bankdemo
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - bank-demo-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Not exposing 3306 to the host/internet here - only the app
+    # container (on the same docker network) needs to reach MySQL.
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bank-demo-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: bankdemo
+      DB_USER: bankdemo
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MINUTES: 60
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  bank-demo-mysql-data:
